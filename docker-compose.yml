@@ -4,12 +4,19 @@ services:
       context: ./backend
     env_file:
       - .env
+    environment:
+      MCC_DATABASE_HOST: db
+      MCC_DATABASE_PORT: 5432
+      MCC_DATABASE_NAME: ${POSTGRES_DB:-mcc}
+      MCC_DATABASE_USER: ${POSTGRES_USER:-mcc}
+      MCC_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
       - "${API_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
     restart: unless-stopped
+
   db:
     image: postgres:16-alpine
     environment:
@@ -26,5 +33,6 @@ services:
       timeout: 5s
       retries: 10
     restart: unless-stopped
+
 volumes:
   mcc_postgres_data:
