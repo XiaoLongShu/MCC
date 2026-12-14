@@ -4,6 +4,8 @@ services:
       context: ./backend
     env_file:
       - .env
+    environment:
+      MCC_DATABASE_URL: "${MCC_DATABASE_URL:?Set MCC_DATABASE_URL in .env}"
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
@@ -12,6 +14,7 @@ services:
       db:
         condition: service_healthy
     restart: unless-stopped
+
   db:
     image: postgres:16-alpine
     environment:
@@ -28,5 +31,6 @@ services:
       timeout: 5s
       retries: 10
     restart: unless-stopped
+
 volumes:
   mcc_postgres_data:
